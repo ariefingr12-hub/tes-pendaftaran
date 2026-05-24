@@ -115,8 +115,7 @@
             z-index: 10;
         }
 
-        /* CARD & PANEL STYLES */
-        .visi-sekolah-section, .card, .peraturan-panel, .dashboard-card {
+        .visi-sekolah-section, .card, .peraturan-panel, .form-section-card {
             background: var(--bg-card);
             border-radius: var(--radius-lg);
             box-shadow: var(--shadow-lg);
@@ -183,7 +182,6 @@
 
         .btn-submit:hover { box-shadow: 0 0 20px rgba(79, 70, 229, 0.6); transform: translateY(-2px); }
 
-        /* UPLOAD REGULASI PANEL */
         .upload-panel {
             background: rgba(15, 23, 42, 0.7);
             border: 2px dashed rgba(226, 31, 223, 0.5);
@@ -235,13 +233,7 @@
             cursor: pointer;
         }
 
-        /* DOWNLOAD LIST PUBLIK */
-        .download-list {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-            margin-top: 1rem;
-        }
+        .download-list { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
         
         .download-item {
             background: rgba(15, 23, 42, 0.6);
@@ -279,7 +271,6 @@
             color: #fff;
         }
 
-        /* ADVANCED FORM STYLING */
         #pendaftaran-section, #admin-dashboard-section { display: none; margin-top: 1rem; animation: fadeIn 0.5s ease; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
@@ -369,7 +360,6 @@
 
         .info-text { font-size: 0.8rem; color: #94a3b8; font-style: italic; margin-top: 0.5rem; display: block; }
 
-        /* CHECKBOX STYLING */
         .checkbox-group {
             display: flex;
             align-items: center;
@@ -413,63 +403,14 @@
         }
         .back-btn:hover { color: var(--text-bright); background: rgba(255,255,255,0.1); }
 
-        /* TABLE TECH STYLING FOR ADMIN */
-        .table-responsive {
-            width: 100%;
-            overflow-x: auto;
-            margin-top: 1.5rem;
-            border-radius: 8px;
-            border: 1px solid var(--border-tech);
-        }
-
-        .admin-table {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: left;
-            font-size: 0.9rem;
-            background: rgba(15, 23, 42, 0.6);
-        }
-
-        .admin-table th {
-            background-color: rgba(79, 70, 229, 0.3);
-            color: var(--secondary);
-            padding: 1rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            font-size: 0.75rem;
-            border-bottom: 2px solid var(--border-tech);
-        }
-
-        .admin-table td {
-            padding: 1rem;
-            border-bottom: 1px solid var(--border-tech);
-            color: var(--text-muted);
-        }
-
-        .admin-table tr:hover {
-            background: rgba(30, 41, 59, 0.5);
-        }
-
-        .badge-count {
-            background: var(--accent);
-            padding: 0.2rem 0.8rem;
-            border-radius: 20px;
-            font-size: 1rem;
-            font-weight: 800;
-            box-shadow: var(--glow-magenta);
-        }
-
-        .btn-delete {
-            background: #ef4444;
-            color: white;
-            border: none;
-            padding: 0.4rem 0.8rem;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 0.8rem;
-        }
+        .table-responsive { width: 100%; overflow-x: auto; margin-top: 1.5rem; border-radius: 8px; border: 1px solid var(--border-tech); }
+        .admin-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; background: rgba(15, 23, 42, 0.6); }
+        .admin-table th { background-color: rgba(79, 70, 229, 0.3); color: var(--secondary); padding: 1rem; font-weight: 700; text-transform: uppercase; font-size: 0.75rem; border-bottom: 2px solid var(--border-tech); }
+        .admin-table td { padding: 1rem; border-bottom: 1px solid var(--border-tech); color: var(--text-muted); }
+        .admin-table tr:hover { background: rgba(30, 41, 59, 0.5); }
+        .badge-count { background: var(--accent); padding: 0.2rem 0.8rem; border-radius: 20px; font-size: 1rem; font-weight: 800; box-shadow: var(--glow-magenta); }
+        .btn-delete { background: #ef4444; color: white; border: none; padding: 0.4rem 0.8rem; border-radius: 4px; cursor: pointer; font-size: 0.8rem; }
         .btn-delete:hover { background: #b91c1c; }
-
     </style>
 </head>
 <body>
@@ -512,7 +453,6 @@
                 <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem;">
                     Silakan unduh dokumen peraturan, juknis, dan formulir pendukung PPDB yang telah disediakan oleh panitia di bawah ini.
                 </p>
-                
                 <div id="tempat-download-regulasi" class="download-list">
                     <p id="pesan-kosong" style="text-align: center; color: #64748b; font-style: italic; padding: 2rem; border: 1px dashed #334155; border-radius: 8px;">
                         Belum ada dokumen regulasi yang dipublikasikan oleh Panitia Admin.
@@ -550,7 +490,6 @@
                     <i class="fas fa-chart-line"></i> MASUK DASHBOARD DATA CALON MURID
                 </button>
             </div>
-
         </div>
 
         <section id="pendaftaran-section">
@@ -691,6 +630,22 @@
                             <input type="text">
                         </div>
                     </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>No. ASKES / KIS / BPJS</label>
+                            <input type="text">
+                        </div>
+                        <div class="form-group">
+                            <label>No. KKS/KPS/PKH (Bila Ada)</label>
+                            <input type="text">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>No. KITAS (Hanya WNA)</label>
+                            <input type="text">
+                        </div>
+                    </div>
                 </div>
 
                 <div class="form-section-card">
@@ -705,24 +660,25 @@
                     </div>
                     <div class="form-row">
                         <div class="form-group">
-                            <label>Penghasilan / Bulan</label>
+                            <label>Tahun Lahir</label>
+                            <input type="text" placeholder="YYYY" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Keadaan</label>
                             <select>
-                                <option value="< 1 JUTA">< 1 JUTA</option>
-                                <option value="1 - 3 JUTA">1 - 3 JUTA</option>
-                                <option value="> 3 JUTA">> 3 JUTA</option>
+                                <option value="HIDUP">HIDUP</option>
+                                <option value="MENINGGAL">MENINGGAL</option>
                             </select>
                         </div>
-                        <div class="form-group">
-                            <label>No. Kontak / WA Ayah</label>
-                            <input type="text" id="inp-wa-ayah">
-                        </div>
                     </div>
-
-                    <div class="form-subheader" style="background: rgba(226, 31, 223, 0.2); color: #f472b6;">B. DATA IBU</div>
-                    <div class="form-row full">
+                    <div class="form-row">
                         <div class="form-group">
-                            <label>Nama Lengkap Ibu</label>
-                            <input type="text" id="inp-ibu" required>
+                            <label>Pendidikan Terakhir</label>
+                            <input type="text" placeholder="CONTOH: S1, SMA">
+                        </div>
+                        <div class="form-group">
+                            <label>Pekerjaan</label>
+                            <input type="text">
                         </div>
                     </div>
                     <div class="form-row">
@@ -735,23 +691,217 @@
                             </select>
                         </div>
                         <div class="form-group">
-                            <label>No. Kontak / WA Ibu</label>
+                            <label>No. Kontak / WA</label>
+                            <input type="text" id="inp-wa-ayah">
+                        </div>
+                    </div>
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label>Alamat (Bila Beda Dengan Anak)</label>
+                            <input type="text">
+                        </div>
+                    </div>
+
+                    <div class="form-subheader" style="background: rgba(226, 31, 223, 0.2); color: #f472b6;">B. DATA IBU</div>
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label>Nama Lengkap Ibu</label>
+                            <input type="text" id="inp-ibu" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Tahun Lahir</label>
+                            <input type="text" placeholder="YYYY" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Keadaan</label>
+                            <select>
+                                <option value="HIDUP">HIDUP</option>
+                                <option value="MENINGGAL">MENINGGAL</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Pendidikan Terakhir</label>
+                            <input type="text" placeholder="CONTOH: S1, SMA">
+                        </div>
+                        <div class="form-group">
+                            <label>Pekerjaan</label>
+                            <input type="text">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Penghasilan / Bulan</label>
+                            <select>
+                                <option value="< 1 JUTA">< 1 JUTA</option>
+                                <option value="1 - 3 JUTA">1 - 3 JUTA</option>
+                                <option value="> 3 JUTA">> 3 JUTA</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>No. Kontak / WA</label>
                             <input type="text" id="inp-wa-ibu">
+                        </div>
+                    </div>
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label>Alamat (Bila Beda Dengan Anak)</label>
+                            <input type="text">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section-card">
+                    <div class="form-header"><i class="fas fa-user-shield"></i> DATA WALI (OPSIONAL)</div>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem; margin-top: -0.5rem;">Hanya diisi jika anak tinggal bersama wali (bukan orang tua kandung).</p>
+                    
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label>Nama Wali (Sesuai KTP)</label>
+                            <input type="text">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Tahun Lahir</label>
+                            <input type="text" placeholder="YYYY">
+                        </div>
+                        <div class="form-group">
+                            <label>Pendidikan Terakhir</label>
+                            <input type="text">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Pekerjaan</label>
+                            <input type="text">
+                        </div>
+                        <div class="form-group">
+                            <label>Penghasilan</label>
+                            <select>
+                                <option value="">PILIH</option>
+                                <option value="< 1 JUTA">< 1 JUTA</option>
+                                <option value="1 - 3 JUTA">1 - 3 JUTA</option>
+                                <option value="> 3 JUTA">> 3 JUTA</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>No. Kontak</label>
+                            <input type="text">
+                        </div>
+                        <div class="form-group">
+                            <label>Kontak Alternatif</label>
+                            <input type="text">
+                        </div>
+                    </div>
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label>Alamat Wali</label>
+                            <input type="text">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section-card">
+                    <div class="form-header"><i class="fas fa-chart-bar"></i> DATA PERIODIK PESERTA DIDIK</div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Tinggi Badan (CM)</label>
+                            <input type="number">
+                        </div>
+                        <div class="form-group">
+                            <label>Berat Badan (KG)</label>
+                            <input type="number">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Jarak Ke Sekolah (KM)</label>
+                            <input type="number" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label>Waktu Tempuh (Menit)</label>
+                            <input type="number">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Anak Ke-</label>
+                            <input type="number">
+                        </div>
+                        <div class="form-group">
+                            <label>Jml Saudara Kandung</label>
+                            <input type="number">
+                        </div>
+                    </div>
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label>Jml Anggota Di Rumah</label>
+                            <input type="number" placeholder="Termasuk anak">
                         </div>
                     </div>
                 </div>
 
                 <div class="form-section-card">
                     <div class="form-header"><i class="fas fa-file-alt"></i> KELENGKAPAN PERSYARATAN</div>
+                    <p style="font-size: 0.9rem; margin-bottom: 1.5rem; color: var(--text-muted);">Dengan mencentang kotak di bawah ini, saya bersedia membawa berkas fisik berikut saat verifikasi/daftar ulang ke sekolah:</p>
+                    
                     <div class="checkbox-group">
-                        <input type="checkbox" id="chk-foto" required>
-                        <label for="chk-foto">Saya bersedia melengkapi berkas persyaratan fisik saat verifikasi luring.</label>
+                        <input type="checkbox" id="chk-foto">
+                        <label for="chk-foto">Pas foto warna ukuran 3x4 (2 lembar)</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="chk-akta">
+                        <label for="chk-akta">Fotokopi Akta Kelahiran (1 lembar)</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="chk-kk">
+                        <label for="chk-kk">Fotokopi Kartu Keluarga (1 lembar)</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="chk-kis">
+                        <label for="chk-kis">Fotokopi KIS/PIP/KPS (1 lembar, <i>opsional jika ada</i>)</label>
                     </div>
                 </div>
 
                 <button type="submit" id="btnKirimForm" class="btn-submit" style="padding: 1.25rem; font-size: 1.1rem; border-radius: 12px; margin-bottom: 2rem;">
                     <i class="fas fa-paper-plane"></i> KIRIM FORMULIR PENDAFTARAN
                 </button>
+                
+                <div class="form-section-card" style="text-align: center; padding: 3rem 2rem; margin-top: 2.5rem; border: 2px solid rgba(0, 247, 255, 0.3); box-shadow: var(--shadow-lg);">
+                    <div class="form-header" style="justify-content: center; border: none; margin-bottom: 0.5rem;">
+                        <i class="fas fa-headset" style="color: var(--secondary); text-shadow: var(--glow-cyan);"></i> LOKET INFORMASI & KONTAK
+                    </div>
+                    <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 2rem;">
+                        Mengalami kendala saat mendaftar? Silakan hubungi panitia PPDB kami melalui WhatsApp di bawah ini.
+                    </p>
+                    
+                    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem;">
+                        
+                        <a href="https://wa.me/6282348636763" target="_blank" style="text-decoration: none; display: flex; align-items: center; gap: 1rem; background: rgba(15, 23, 42, 0.8); padding: 1rem 1.5rem; border-radius: 12px; border: 1px solid #25D366; box-shadow: 0 0 15px rgba(37, 211, 102, 0.15); transition: all 0.3s ease; color: var(--text-bright);" onmouseover="this.style.boxShadow='0 0 20px rgba(37, 211, 102, 0.4)'; this.style.transform='translateY(-3px)';" onmouseout="this.style.boxShadow='0 0 15px rgba(37, 211, 102, 0.15)'; this.style.transform='translateY(0)';">
+                            <i class="fab fa-whatsapp" style="font-size: 2.2rem; color: #25D366; text-shadow: 0 0 10px rgba(37, 211, 102, 0.4);"></i>
+                            <div style="text-align: left;">
+                                <div style="font-weight: 700; font-size: 1.05rem; letter-spacing: 0.5px;">Ibu Linda</div>
+                                <div style="font-size: 0.85rem; color: #94a3b8;">0823-4863-6763</div>
+                            </div>
+                        </a>
+
+                        <a href="https://wa.me/6281907161756" target="_blank" style="text-decoration: none; display: flex; align-items: center; gap: 1rem; background: rgba(15, 23, 42, 0.8); padding: 1rem 1.5rem; border-radius: 12px; border: 1px solid #25D366; box-shadow: 0 0 15px rgba(37, 211, 102, 0.15); transition: all 0.3s ease; color: var(--text-bright);" onmouseover="this.style.boxShadow='0 0 20px rgba(37, 211, 102, 0.4)'; this.style.transform='translateY(-3px)';" onmouseout="this.style.boxShadow='0 0 15px rgba(37, 211, 102, 0.15)'; this.style.transform='translateY(0)';">
+                            <i class="fab fa-whatsapp" style="font-size: 2.2rem; color: #25D366; text-shadow: 0 0 10px rgba(37, 211, 102, 0.4);"></i>
+                            <div style="text-align: left;">
+                                <div style="font-weight: 700; font-size: 1.05rem; letter-spacing: 0.5px;">Ibu Tenri</div>
+                                <div style="font-size: 0.85rem; color: #94a3b8;">0819-0716-1756</div>
+                            </div>
+                        </a>
+
+                    </div>
+                </div>
             </form>
         </section>
 
@@ -825,9 +975,9 @@
     </script>
 
     <script>
-        // GANTI TEXT DI BAWAH INI DENGAN KUNCI YANG BENAR (DIAWALI HURUF eyJ)
+        // MASUKKAN KUNCI SUPABASE ANDA DI SINI
         const supabaseUrl = 'https://wylkasidfbfhowozcuce.supabase.co';
-        const supabaseKey = 'MASUKKAN_KUNCI_ANDA_YANG_DIAWALI_eyJ_DI_SINI'; 
+        const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind5bGthc2lkZmJmaG93b3pjdWNlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk1OTc2ODAsImV4cCI6MjA5NTE3MzY4MH0.JGkdTtl3Nh1LcDeR_dzC1lMiA_IslkQQ3QJFtu3u07A'; 
         
         let clientSupabase = null;
         try {
@@ -843,7 +993,7 @@
             event.preventDefault();
 
             if (!clientSupabase || supabaseKey.includes('MASUKKAN')) {
-                alert("Peringatan: Kunci Supabase Anda masih kosong atau salah format! Silakan masukkan kunci 'eyJ...' Anda di dalam file HTML.");
+                alert("Peringatan: Kunci Supabase Anda masih kosong! Silakan masukkan kunci yang diawali huruf 'eyJ' di dalam file HTML.");
                 return;
             }
 
