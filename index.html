@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPMB Online - UPTD SDN 21 SANGGALEA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <style>
+        :root {
+            /* HIGH-TECH TECH PALETTE */
+            --primary: #1a1d4b;
+            --primary-light: #4f46e5;
+            --secondary: #00f7ff;
+            --accent: #e21fdf;
+            --bg-deep: #0f172a;
+            --bg-card: rgba(30, 41, 59, 0.7);
+            --border-tech: #334155;
+            
+            /* GLO EFFECT & SHADOWS */
+            --glow-cyan: 0 0 15px rgba(0, 247, 255, 0.4);
+            --glow-cyan-strong: 0 0 25px rgba(0, 247, 255, 0.6);
+            --glow-magenta: 0 0 15px rgba(226, 31, 223, 0.4);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.3), 0 4px 6px -2px rgba(0,0,0,0.15);
+
+            /* TEXT COLORS */
+            --text-on-deep: #f8fafc;
+            --text-muted: #cbd5e1;
+            --text-bright: #ffffff;
+
+            /* OTHER SETTINGS */
+            --radius-md: 12px;
+            --radius-lg: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-on-deep);
+            line-height: 1.6;
+            font-family: 'Inter', sans-serif;
+            background-image: 
+                radial-gradient(circle at 10% 10%, rgba(79, 70, 229, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 90% 90%, rgba(0, 247, 255, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(226, 31, 223, 0.05) 0%, transparent 50%),
+                url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIj48ZyBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiM0MzQxNTUiIGZpbGwtb3BhY2l0eT0iMC4yIj48cGF0aCBkPSJNMCAwaDR2NEgwVjB6bTAgOGg0djRIMFY4em0wIDE2aDR2NEgwVjI0em0wIDMyaDR2NEgwVjMyejI4IDMyaDR2NEgyOFYzMnpNMjggMjRoNHY0SDI4VjI0em0yOCAzMmguODF2NEg1NnYtNHpNMjggOGg0djRIMjhWOHpNMjggMGg0djRIMjhWMHogMzIgMzJoNHY0SDMyVjMyeiAzMiAyNGg0djRIMzJWMjR6IDMyIDhoNHY0SDMyVjh6IDMyIDB0aDR2NEgzMlYweiIgLz48L2c+PC9nPjwvc3ZnPg==');
+            background-attachment: fixed;
+            background-position: center;
+        }
+
+        h1, h2, h3, .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: var(--text-bright);
+        }
+
+        header {
+            background: linear-gradient(135deg, rgba(26, 29, 75, 0.9), rgba(15, 23, 42, 0.9));
+            color: var(--text-bright);
+            text-align: center;
+            padding: 5rem 1rem 4rem 1rem;
+            box-shadow: 0 0 30px rgba(79, 70, 229, 0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 2px solid rgba(79, 70, 229, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .logo-image {
+            max-width: 150px;
+            height: auto;
+            margin-bottom: 1.5rem;
+            filter: drop-shadow(0 0 10px rgba(0, 247, 255, 0.8)) drop-shadow(0 0 20px rgba(0, 247, 255, 0.4));
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            background: linear-gradient(180deg, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            z-index: 1;
+        }
+
+        header p {
+            font-weight: 300;
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.8);
+            letter-spacing: 2px;
+            z-index: 1;
+            text-transform: uppercase;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: -2rem auto 3rem auto;
+            padding: 0 1rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* CARD & PANEL STYLES */
+        .visi-sekolah-section, .card, .peraturan-panel, .dashboard-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-tech);
+        }
+
+        .visi-sekolah-section {
+            padding: 3rem 2rem;
+            margin-bottom: 2.5rem;
+            text-align: center;
+            border: 2px solid var(--accent);
+            box-shadow: var(--shadow-lg), var(--glow-magenta);
+            position: relative;
+        }
+
+        .visi-sekolah-title {
+            color: var(--accent);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .section-title {
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-transform: uppercase;
+        }
+
+        .section-title i { color: var(--secondary); text-shadow: var(--glow-cyan); }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card { padding: 1.75rem; border: 2px solid rgba(79, 70, 229, 0.5); }
+        .card-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+        .card-header i { font-size: 1.5rem; color: var(--secondary); background: rgba(0, 247, 255, 0.1); padding: 0.75rem; border-radius: 50%; }
+        .card .date { color: var(--secondary); font-weight: 600; margin-bottom: 1rem; display: block; }
+        .card p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+        
+        .btn-submit {
+            padding: 1rem;
+            background: linear-gradient(135deg, #1d4ed8, #4f46e5);
+            color: var(--text-bright);
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            text-transform: uppercase;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit:hover { box-shadow: 0 0 20px rgba(79, 70, 229, 0.6); transform: translateY(-2px); }
+
+        /* UPLOAD REGULASI PANEL */
+        .upload-panel {
+            background: rgba(15, 23, 42, 0.7);
+            border: 2px dashed rgba(226, 31, 223, 0.5);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            margin-top: 3.5rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .upload-panel-header {
+            font-size: 1.25rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .upload-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .upload-box {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid var(--border-tech);
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        .upload-box label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .upload-box input[type="file"] {
+            width: 100%;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        /* DOWNLOAD LIST PUBLIK */
+        .download-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .download-item {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(0, 247, 255, 0.3);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .download-item:hover {
+            box-shadow: 0 0 15px rgba(0, 247, 255, 0.2);
+            background: rgba(30, 41, 59, 0.8);
+        }
+
+        .btn-download {
+            background: linear-gradient(135deg, #0ea5e9, #2563eb);
+            color: #fff;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: all 0.3s;
+        }
+
+        .btn-download:hover {
+            box-shadow: 0 0 15px rgba(14, 165, 233, 0.6);
+            transform: translateY(-2px);
+            color: #fff;
+        }
+
+        /* ADVANCED FORM STYLING */
+        #pendaftaran-section, #admin-dashboard-section { display: none; margin-top: 1rem; animation: fadeIn 0.5s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .form-section-card {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid var(--border-tech);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+
+        .form-header {
+            font-size: 1.25rem;
+            color: var(--secondary);
+            font-weight: 700;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 2px solid rgba(0, 247, 255, 0.2);
+            padding-bottom: 0.75rem;
+            margin-bottom: 1.5rem;
+            font-family: 'Montserrat', sans-serif;
+            text-shadow: 0 0 10px rgba(0, 247, 255, 0.3);
+        }
+
+        .form-subheader {
+            font-size: 0.9rem;
+            color: var(--accent);
+            font-weight: 700;
+            margin: 1.5rem 0 1rem 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: rgba(226, 31, 223, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            display: inline-block;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (min-width: 768px) { .form-row { grid-template-columns: 1fr 1fr; } }
+        .form-row.full { grid-template-columns: 1fr; }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: 1px solid var(--border-tech);
+            border-radius: 6px;
+            outline: none;
+            font-size: 0.95rem;
+            background: rgba(15, 23, 42, 0.8);
+            color: var(--text-bright);
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            color-scheme: dark;
+        }
+        
+        optgroup {
+            background-color: #1e293b;
+            color: #00f7ff;
+            font-weight: 700;
+            font-style: normal;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(0, 247, 255, 0.2);
+        }
+
+        .info-text { font-size: 0.8rem; color: #94a3b8; font-style: italic; margin-top: 0.5rem; display: block; }
+
+        /* CHECKBOX STYLING */
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            background: rgba(15, 23, 42, 0.4);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: var(--secondary);
+        }
+
+        .checkbox-group label {
+            font-size: 0.9rem;
+            color: var(--text-bright);
+            cursor: pointer;
+            margin: 0;
+            text-transform: none;
+            font-weight: 500;
+        }
+
+        .back-btn {
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--border-tech);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .back-btn:hover { color: var(--text-bright); background: rgba(255,255,255,0.1); }
+
+        /* TABLE TECH STYLING FOR ADMIN */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-tech);
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+            background: rgba(15, 23, 42, 0.6);
+        }
+
+        .admin-table th {
+            background-color: rgba(79, 70, 229, 0.3);
+            color: var(--secondary);
+            padding: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            border-bottom: 2px solid var(--border-tech);
+        }
+
+        .admin-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-tech);
+            color: var(--text-muted);
+        }
+
+        .admin-table tr:hover {
+            background: rgba(30, 41, 59, 0.5);
+        }
+
+        .badge-count {
+            background: var(--accent);
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 1rem;
+            font-weight: 800;
+            box-shadow: var(--glow-magenta);
+        }
+
+        .btn-delete {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        .btn-delete:hover { background: #b91c1c; }
+
+    </style>
+</head>
+<body>
+
+   <header>
+        <img src="logo.png.png" alt="Logo UPTD SDN 21 SANGGALEA" class="logo-image" onerror="this.style.display='none'">
+        <h1>SPMB ONLINE</h1>
+        <p>UPTD SDN 21 SANGGALEA</p>
+    </header>
+
+    <div class="container">
+        <div id="halaman-depan">
+            <section class="visi-sekolah-section">
+                <i class="fas fa-quote-left" style="font-size: 2rem; color: var(--accent); opacity: 0.5; position: absolute; top: 1rem; left: 2rem;"></i>
+                <h2 class="visi-sekolah-title">Visi Satuan Pendidikan</h2>
+                <p style="font-size: 1.2rem; font-style: italic; text-shadow: 0 0 8px rgba(255,255,255,0.4);">"Mewujudkan lulusan yang beriman, berkarakter, kompeten, cinta lingkungan dan budaya lokal, melalui pembelajaran mendalam yang bermakna dan berdaya saing di era digital."</p>
+            </section>
+            
+            <h2 class="section-title"><i class="fas fa-calendar-alt"></i> JALUR PENDAFTARAN 2026</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-header"><i class="fas fa-hand-holding-heart"></i><h3>Jalur Afirmasi</h3></div>
+                    <span class="date"><i class="far fa-clock"></i> 8 - 9 Juni 2026</span>
+                    <p>Diperuntukkan bagi calon peserta didik dari keluarga ekonomi tidak mampu.</p>
+                </div>
+                <div class="card">
+                    <div class="card-header"><i class="fas fa-exchange-alt"></i><h3>Jalur Mutasi</h3></div>
+                    <span class="date"><i class="far fa-clock"></i> 17 - 18 Juni 2026</span>
+                    <p>Perpindahan tugas orang tua/wali dari luar daerah instansi atau perusahaan.</p>
+                </div>
+                <div class="card">
+                    <div class="card-header"><i class="fas fa-map-marked-alt"></i><h3>Jalur Zonasi / Domisili</h3></div>
+                    <span class="date"><i class="far fa-clock"></i> 22 - 24 Juni 2026</span>
+                    <p>Berdasarkan wilayah tempat tinggal / domisili terdekat dengan sekolah yang dituju.</p>
+                </div>
+            </div>
+
+            <div class="peraturan-panel" style="margin-top: 2.5rem; padding: 2rem; border: 2px solid rgba(0, 247, 255, 0.4);">
+                <div class="section-title" style="margin-bottom: 0.5rem;"><i class="fas fa-download"></i> PUSAT UNDUH REGULASI (PUBLIK)</div>
+                <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem;">
+                    Silakan unduh dokumen peraturan, juknis, dan formulir pendukung PPDB yang telah disediakan oleh panitia di bawah ini.
+                </p>
+                
+                <div id="tempat-download-regulasi" class="download-list">
+                    <p id="pesan-kosong" style="text-align: center; color: #64748b; font-style: italic; padding: 2rem; border: 1px dashed #334155; border-radius: 8px;">
+                        Belum ada dokumen regulasi yang dipublikasikan oleh Panitia Admin.
+                    </p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 3.5rem;">
+                <button type="button" class="btn-submit" onclick="bukaFormPendaftaran()" style="display: inline-flex; width: auto; padding: 1.2rem 3rem; font-size: 1.2rem; border-radius: 50px; background: linear-gradient(135deg, var(--primary-light), var(--accent));">
+                    <i class="fas fa-rocket"></i> MULAI PENDAFTARAN
+                </button>
+            </div>
+
+            <div class="upload-panel">
+                <div class="upload-panel-header">
+                    <i class="fas fa-user-shield"></i> PUSAT PANEL KONTROL (KHUSUS ADMIN)
+                </div>
+                <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+                    Gunakan panel ini untuk mengunggah berkas regulasi publik atau membuka Dashboard Rekapitulasi Calon Murid Baru.
+                </p>
+                
+                <form id="formRegulasi" onsubmit="simulasikanUnggah(event)">
+                    <div class="upload-grid">
+                        <div class="upload-box"><label><i class="fas fa-file-alt"></i> Slot Dokumen 1</label><input type="file" accept=".pdf,.doc,.docx,.xls,.xlsx"></div>
+                        <div class="upload-box"><label><i class="fas fa-file-alt"></i> Slot Dokumen 2</label><input type="file" accept=".pdf,.doc,.docx,.xls,.xlsx"></div>
+                        <div class="upload-box"><label><i class="fas fa-file-alt"></i> Slot Dokumen 3</label><input type="file" accept=".pdf,.doc,.docx,.xls,.xlsx"></div>
+                    </div>
+
+                    <button type="submit" class="btn-submit" style="margin-top: 2rem; background: linear-gradient(135deg, var(--accent), #9d139b); border-radius: 12px; padding: 1.2rem;">
+                        <i class="fas fa-cloud-upload-alt"></i> UNGGAH & PUBLIKASIKAN KE PUBLIK
+                    </button>
+                </form>
+
+                <button type="button" onclick="aksesDashboardAdmin()" class="btn-submit" style="margin-top: 1.5rem; background: linear-gradient(135deg, #0284c7, #0369a1); border-radius: 12px; padding: 1.2rem;">
+                    <i class="fas fa-chart-line"></i> MASUK DASHBOARD DATA CALON MURID
+                </button>
+            </div>
+
+        </div>
+
+        <section id="pendaftaran-section">
+            <button type="button" class="back-btn" onclick="kembaliKeDepan()"><i class="fas fa-arrow-left"></i> Kembali</button>
+            
+            <form id="formPendaftaranSiswa" onsubmit="kirimFormulir(event)">
+                
+                <div class="form-section-card">
+                    <div class="form-header"><i class="fas fa-id-card"></i> DATA PENDAFTARAN</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>NIK Anak (16 Digit)</label>
+                            <input type="text" id="inp-nik" required>
+                        </div>
+                        <div class="form-group">
+                            <label>NISN (Jika Ada)</label>
+                            <input type="text" id="inp-nisn">
+                        </div>
+                    </div>
+                    <span class="info-text">*Nomor Pendaftaran akan digenerate otomatis oleh sistem setelah formulir dikirim.</span>
+                </div>
+
+                <div class="form-section-card">
+                    <div class="form-header"><i class="fas fa-user-graduate"></i> DATA PESERTA DIDIK</div>
+                    
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label>Nama Lengkap</label>
+                            <input type="text" id="inp-nama" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Tempat Lahir</label>
+                            <input type="text" id="inp-tempat-lahir" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Tanggal Lahir</label>
+                            <input type="date" id="inp-tanggal-lahir" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Jenis Kelamin</label>
+                            <select id="inp-jk" required>
+                                <option value="">PILIH</option>
+                                <option value="Laki-laki">Laki-laki</option>
+                                <option value="Perempuan">Perempuan</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Agama</label>
+                            <select id="inp-agama" required>
+                                <option value="ISLAM">ISLAM</option>
+                                <option value="KRISTEN">KRISTEN</option>
+                                <option value="KATOLIK">KATOLIK</option>
+                                <option value="HINDU">HINDU</option>
+                                <option value="BUDDHA">BUDDHA</option>
+                                <option value="KONGHUCU">KONGHUCU</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Kewarganegaraan</label>
+                            <select required>
+                                <option value="WNI">WNI (Warga Negara Indonesia)</option>
+                                <option value="WNA">WNA (Warga Negara Asing)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Asal Sekolah (TK/RA/PAUD)</label>
+                            <input type="text" id="inp-asal-sekolah">
+                        </div>
+                    </div>
+
+                    <div class="form-subheader">Detail Alamat Tempat Tinggal</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Jalan / Dusun</label>
+                            <input type="text" id="inp-jalan" required>
+                        </div>
+                        <div class="form-group">
+                            <label>RT / RW & Lingkungan</label>
+                            <select id="inp-rtrw" required>
+                                <option value="">-- Pilih RT/RW --</option>
+                                <optgroup label="Kelurahan Adatongeng">
+                                    <option value="RW 004 ling. bonto puasa">RW 004 ling. bonto puasa</option>
+                                    <option value="RW 003 ling. kalli-kalli">RW 003 ling. kalli-kalli</option>
+                                    <option value="RW 002 ling. Tumalia">RW 002 ling. Tumalia</option>
+                                </optgroup>
+                                <optgroup label="Kelurahan Taroada">
+                                    <option value="RW 005 ling. Ballu-Ballu">RW 005 ling. Ballu-Ballu</option>
+                                    <option value="RW 001 ling. Maccopa I">RW 001 ling. Maccopa I</option>
+                                    <option value="RW 003 ling. Maccopa II">RW 003 ling. Maccopa II</option>
+                                    <option value="RW 002 ling. sanggalea I">RW 002 ling. sanggalea I</option>
+                                    <option value="RW 004 ling. sanggalea II">RW 004 ling. sanggalea II</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Kelurahan / Desa</label>
+                            <input type="text" id="inp-kelurahan" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Kecamatan</label>
+                            <input type="text" id="inp-kecamatan" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Kabupaten / Kota</label>
+                            <input type="text" value="MAROS" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Kode Pos</label>
+                            <input type="text">
+                        </div>
+                    </div>
+
+                    <div class="form-subheader">Legalitas & Dukungan</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Moda Transportasi ke Sekolah</label>
+                            <select>
+                                <option value="JALAN KAKI">JALAN KAKI</option>
+                                <option value="KENDARAAN PRIBADI">KENDARAAN PRIBADI</option>
+                                <option value="ANGKUTAN UMUM">ANGKUTAN UMUM</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>No. Reg. Akta Kelahiran</label>
+                            <input type="text">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section-card">
+                    <div class="form-header"><i class="fas fa-users"></i> DATA ORANG TUA KANDUNG</div>
+                    
+                    <div class="form-subheader" style="background: rgba(79, 70, 229, 0.2); color: #818cf8;">A. DATA AYAH</div>
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label>Nama Lengkap Ayah</label>
+                            <input type="text" id="inp-ayah" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Penghasilan / Bulan</label>
+                            <select>
+                                <option value="< 1 JUTA">< 1 JUTA</option>
+                                <option value="1 - 3 JUTA">1 - 3 JUTA</option>
+                                <option value="> 3 JUTA">> 3 JUTA</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>No. Kontak / WA Ayah</label>
+                            <input type="text" id="inp-wa-ayah">
+                        </div>
+                    </div>
+
+                    <div class="form-subheader" style="background: rgba(226, 31, 223, 0.2); color: #f472b6;">B. DATA IBU</div>
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label>Nama Lengkap Ibu</label>
+                            <input type="text" id="inp-ibu" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Penghasilan / Bulan</label>
+                            <select>
+                                <option value="< 1 JUTA">< 1 JUTA</option>
+                                <option value="1 - 3 JUTA">1 - 3 JUTA</option>
+                                <option value="> 3 JUTA">> 3 JUTA</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>No. Kontak / WA Ibu</label>
+                            <input type="text" id="inp-wa-ibu">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section-card">
+                    <div class="form-header"><i class="fas fa-file-alt"></i> KELENGKAPAN PERSYARATAN</div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="chk-foto" required>
+                        <label for="chk-foto">Saya bersedia melengkapi berkas persyaratan fisik saat verifikasi luring.</label>
+                    </div>
+                </div>
+
+                <button type="submit" id="btnKirimForm" class="btn-submit" style="padding: 1.25rem; font-size: 1.1rem; border-radius: 12px; margin-bottom: 2rem;">
+                    <i class="fas fa-paper-plane"></i> KIRIM FORMULIR PENDAFTARAN
+                </button>
+            </form>
+        </section>
+
+        <section id="admin-dashboard-section">
+            <button type="button" class="back-btn" onclick="kembaliKeDepan()"><i class="fas fa-arrow-left"></i> Keluar Dashboard</button>
+            
+            <div class="form-section-card" style="border: 2px solid var(--secondary); box-shadow: var(--glow-cyan);">
+                <div class="form-header" style="justify-content: space-between;">
+                    <span><i class="fas fa-database"></i> REKAPITULASI CALON MURID BARU</span>
+                    <div>Total Pendaftar: <span id="count-pendaftar" class="badge-count">0</span></div>
+                </div>
+                
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                    Berikut adalah seluruh berkas isian formulir siswa yang masuk secara real-time dari website.
+                </p>
+
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama Lengkap</th>
+                                <th>NIK</th>
+                                <th>JK</th>
+                                <th>TTL</th>
+                                <th>RT/RW Lingkungan</th>
+                                <th>Orang Tua (WA)</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabel-data-pendaftar">
+                            <tr>
+                                <td colspan="8" style="text-align: center; color: #64748b; font-style: italic; padding: 2rem;">
+                                    Memuat data pendaftar...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        function bukaFormPendaftaran() {
+            document.getElementById('halaman-depan').style.display = 'none';
+            document.getElementById('admin-dashboard-section').style.display = 'none';
+            document.getElementById('pendaftaran-section').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function kembaliKeDepan() {
+            document.getElementById('pendaftaran-section').style.display = 'none';
+            document.getElementById('admin-dashboard-section').style.display = 'none';
+            document.getElementById('halaman-depan').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function aksesDashboardAdmin() {
+            const password = prompt("Masukkan Kata Sandi Panel Admin:");
+            if (password === "admin21") { 
+                document.getElementById('halaman-depan').style.display = 'none';
+                document.getElementById('pendaftaran-section').style.display = 'none';
+                document.getElementById('admin-dashboard-section').style.display = 'block';
+                if(window.muatDataPendaftar) window.muatDataPendaftar();
+            } else if (password !== null) {
+                alert("Kata sandi salah! Akses ditolak.");
+            }
+        }
+    </script>
+
+    <script>
+        // GANTI TEXT DI BAWAH INI DENGAN KUNCI YANG BENAR (DIAWALI HURUF eyJ)
+        const supabaseUrl = 'https://wylkasidfbfhowozcuce.supabase.co';
+        const supabaseKey = 'MASUKKAN_KUNCI_ANDA_YANG_DIAWALI_eyJ_DI_SINI'; 
+        
+        let clientSupabase = null;
+        try {
+            if (window.supabase) {
+                clientSupabase = window.supabase.createClient(supabaseUrl, supabaseKey);
+            }
+        } catch (err) {
+            console.error("Gagal menghubungkan ke database:", err);
+        }
+
+        // FUNGSI PENGIRIMAN FORMULIR
+        async function kirimFormulir(event) {
+            event.preventDefault();
+
+            if (!clientSupabase || supabaseKey.includes('MASUKKAN')) {
+                alert("Peringatan: Kunci Supabase Anda masih kosong atau salah format! Silakan masukkan kunci 'eyJ...' Anda di dalam file HTML.");
+                return;
+            }
+
+            const btn = document.getElementById('btnKirimForm');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> MEMPROSES...';
+            btn.disabled = true;
+
+            const dataSiswa = {
+                nik: document.getElementById('inp-nik').value,
+                nisn: document.getElementById('inp-nisn').value,
+                nama: document.getElementById('inp-nama').value,
+                tempat_lahir: document.getElementById('inp-tempat-lahir').value,
+                tanggal_lahir: document.getElementById('inp-tanggal-lahir').value,
+                jenis_kelamin: document.getElementById('inp-jk').value,
+                agama: document.getElementById('inp-agama').value,
+                asal_sekolah: document.getElementById('inp-asal-sekolah').value,
+                jalan_dusun: document.getElementById('inp-jalan').value,
+                rt_rw: document.getElementById('inp-rtrw').value,
+                kelurahan: document.getElementById('inp-kelurahan').value,
+                kecamatan: document.getElementById('inp-kecamatan').value,
+                nama_ayah: document.getElementById('inp-ayah').value,
+                wa_ayah: document.getElementById('inp-wa-ayah').value,
+                nama_ibu: document.getElementById('inp-ibu').value,
+                wa_ibu: document.getElementById('inp-wa-ibu').value
+            };
+
+            try {
+                const { error } = await clientSupabase.from('pendaftaran').insert([dataSiswa]);
+
+                if (error) {
+                    alert("Gagal Mengirim: " + error.message);
+                } else {
+                    alert("Selamat! Formulir pendaftaran " + dataSiswa.nama + " BERHASIL terkirim dan disimpan di sistem.");
+                    document.getElementById('formPendaftaranSiswa').reset();
+                    kembaliKeDepan();
+                }
+            } catch (err) {
+                alert("Terjadi masalah jaringan.");
+            } finally {
+                btn.innerHTML = '<i class="fas fa-paper-plane"></i> KIRIM FORMULIR PENDAFTARAN';
+                btn.disabled = false;
+            }
+        }
+
+        // FUNGSI MUAT DATA PENDAFTAR (ADMIN)
+        window.muatDataPendaftar = async function() {
+            const tbody = document.getElementById('tabel-data-pendaftar');
+            const counter = document.getElementById('count-pendaftar');
+
+            if (!clientSupabase || supabaseKey.includes('MASUKKAN')) {
+                tbody.innerHTML = `<tr><td colspan="8" style="color:#ef4444;">Sistem database belum terhubung. Pastikan Kunci Supabase Anda telah dimasukkan.</td></tr>`;
+                return;
+            }
+
+            try {
+                const { data, error } = await clientSupabase.from('pendaftaran').select('*').order('created_at', { ascending: false });
+
+                if (error) {
+                    tbody.innerHTML = `<tr><td colspan="8" style="color:#ef4444;">Gagal mengambil data: ${error.message}</td></tr>`;
+                    return;
+                }
+
+                counter.innerText = data.length;
+
+                if (data.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; font-style:italic;">Belum ada calon murid yang mendaftar.</td></tr>`;
+                    return;
+                }
+
+                let htmlContent = '';
+                data.forEach((siswa, index) => {
+                    const tglLahirFormatted = siswa.tanggal_lahir ? siswa.tanggal_lahir.split('-').reverse().join('/') : '-';
+                    htmlContent += `
+                        <tr>
+                            <td>${index + 1}</td>
+                            <td style="color:var(--text-bright); font-weight:600;">${siswa.nama}</td>
+                            <td>${siswa.nik}</td>
+                            <td>${siswa.jenis_kelamin === 'Laki-laki' ? 'L' : 'P'}</td>
+                            <td>${siswa.tempat_lahir}, ${tglLahirFormatted}</td>
+                            <td>${siswa.rt_rw}</td>
+                            <td>
+                                Ayah: ${siswa.nama_ayah} (${siswa.wa_ayah || '-'})<br>
+                                Ibu: ${siswa.nama_ibu} (${siswa.wa_ibu || '-'})
+                            </td>
+                            <td>
+                                <button class="btn-delete" onclick="hapusPendaftar(${siswa.id}, '${siswa.nama}')">
+                                    <i class="fas fa-trash"></i> Hapus
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                });
+                tbody.innerHTML = htmlContent;
+            } catch (err) {
+                tbody.innerHTML = `<tr><td colspan="8" style="color:#ef4444;">Terjadi kesalahan sistem.</td></tr>`;
+            }
+        }
+
+        // FUNGSI HAPUS DATA (ADMIN)
+        window.hapusPendaftar = async function(id, nama) {
+            if (confirm(`Apakah Anda yakin ingin menghapus data calon murid "${nama}" dari sistem?`)) {
+                const { error } = await clientSupabase.from('pendaftaran').delete().eq('id', id);
+                if (error) {
+                    alert("Gagal menghapus: " + error.message);
+                } else {
+                    alert("Data berhasil dihapus.");
+                    muatDataPendaftar(); 
+                }
+            }
+        }
+
+        // FUNGSI LOAD REGULASI DOKUMEN
+        async function muatDaftarFile() {
+            const tempatDownload = document.getElementById('tempat-download-regulasi');
+            const pesanKosong = document.getElementById('pesan-kosong');
+
+            if (!clientSupabase || supabaseKey.includes('MASUKKAN')) {
+                if (pesanKosong) pesanKosong.innerHTML = 'Database belum terhubung.';
+                return;
+            }
+
+            try {
+                const { data, error } = await clientSupabase.storage.from('regulasi').list();
+
+                if (error) return;
+
+                const files = data.filter(file => file.name !== '.emptyFolderPlaceholder');
+
+                if (files.length > 0) {
+                    if (pesanKosong) pesanKosong.style.display = 'none';
+                    let listHTMLBaru = '';
+
+                    files.forEach(file => {
+                        const { data: publicUrlData } = clientSupabase.storage.from('regulasi').getPublicUrl(file.name);
+                        let ikon = file.name.toLowerCase().endsWith('.pdf') ? 'fa-file-pdf' : 'fa-file-alt';
+                        
+                        listHTMLBaru += `
+                            <div class="download-item">
+                                <div style="display: flex; align-items: center; gap: 15px;">
+                                    <i class="fas ${ikon}" style="font-size: 2rem; color: var(--accent);"></i>
+                                    <div>
+                                        <div style="font-weight: 700; font-size: 1rem; color: var(--text-bright);">${file.name}</div>
+                                    </div>
+                                </div>
+                                <a href="${publicUrlData.publicUrl}" target="_blank" class="btn-download">
+                                    <i class="fas fa-download"></i> UNDUH
+                                </a>
+                            </div>
+                        `;
+                    });
+                    tempatDownload.innerHTML = listHTMLBaru;
+                }
+            } catch (err) { console.error(err); }
+        }
+
+        async function simulasikanUnggah(event) {
+            event.preventDefault(); 
+            
+            if (!clientSupabase || supabaseKey.includes('MASUKKAN')) {
+                alert("Sistem belum terhubung ke database. Cek Kunci Supabase Anda."); return;
+            }
+
+            const form = document.getElementById('formRegulasi');
+            const inputs = form.querySelectorAll('input[type="file"]');
+            const tombolSubmit = form.querySelector('button[type="submit"]');
+            const teksAsli = tombolSubmit.innerHTML;
+            
+            let adaFile = false;
+            tombolSubmit.innerHTML = '<i class="fas fa-spinner fa-spin"></i> MENGUNGGAH...';
+            tombolSubmit.disabled = true;
+
+            for (let input of inputs) {
+                if (input.files.length > 0) {
+                    adaFile = true;
+                    await clientSupabase.storage.from('regulasi').upload(input.files[0].name, input.files[0], { upsert: true });
+                }
+            }
+
+            tombolSubmit.innerHTML = teksAsli;
+            tombolSubmit.disabled = false;
+
+            if (adaFile) {
+                alert("BERHASIL! Regulasi telah diunggah ke Supabase.");
+                form.reset();
+                muatDaftarFile(); 
+            } else {
+                alert("Silakan pilih dokumen terlebih dahulu.");
+            }
+        }
+
+        window.onload = muatDaftarFile;
+    </script>
+</body>
+</html>
